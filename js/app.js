@@ -273,7 +273,8 @@ if(HAS_PROJECTS){
   });
   var back=$('back');
   if(back)back.addEventListener('click',function(){
-    goHome();
+    if($('crumb').classList.contains('open'))goHome();
+    else location.href='https://luport.de/';
   });
   var area=$('crumb-area');
   if(area)area.addEventListener('click',function(e){

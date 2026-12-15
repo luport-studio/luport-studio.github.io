@@ -136,8 +136,8 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 
 /* breadcrumb row: on the start page only the area name, with an open project "‹ Back / Area / Project" */
 .crumb{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);flex-wrap:wrap}
-.crumb .back,.crumb .sep.s1{display:none}
-.crumb.open .back{display:inline-flex}
+.crumb .sep.s1{display:none}
+.crumb .back{display:inline-flex}
 .crumb.open .sep.s1{display:inline}
 .crumb .sep.s2,.crumb .here{display:none}
 .crumb.open .sep.s2{display:inline}
