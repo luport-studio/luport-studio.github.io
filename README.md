@@ -1,7 +1,7 @@
 # Luport Studio
 
-Startseite von Luport Studio (Platzhalter, Projekte folgen), statisch, ohne externe Requests.
-Landing page of Luport Studio (placeholder, projects to follow), static, no external requests.
+Startseite von Luport Studio (öffnet Projekte im Viewer), statisch, ohne externe Requests.
+Landing page of Luport Studio (opens projects in a viewer), static, no external requests.
 
 Adresse / URL: https://studio.luport.de/
 

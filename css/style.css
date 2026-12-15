@@ -5,9 +5,10 @@
   --ink:#c7d0d9;
   --ink-dim:#7e8a97;
   --ink-faint:#4a5562;
-  --neon:#ff9e3d;          /* studio orange */
-  --neon-2:#ffd24d;        /* studio yellow highlight */
-  --neon-soft:rgba(255,158,61,.12);
+  --neon:#7db8ff;          /* soft pale blue (luport.de) */
+  --neon-2:#bcdcff;        /* lighter blue highlight */
+  --neon-rgb:125,184,255;
+  --neon-soft:rgba(var(--neon-rgb),.12);
   --line:rgba(120,170,200,.10);
   --line-strong:rgba(120,170,200,.22);
   --panel:rgba(14,18,26,.66);
@@ -33,6 +34,12 @@ body{
   position:relative;
   display:flex;flex-direction:column;min-height:100%;
 }
+
+/* per-site accent: <html data-site="games|ai|studio|consulting">; luport.de has none */
+html[data-site="games"]{--neon:#29adff;--neon-2:#83e8ff;--neon-rgb:41,173,255}
+html[data-site="ai"]{--neon:#39ff9e;--neon-2:#16e0ff;--neon-rgb:57,255,158}
+html[data-site="studio"]{--neon:#ff9e3d;--neon-2:#ffd24d;--neon-rgb:255,158,61}
+html[data-site="consulting"]{--neon:#a78bfa;--neon-2:#c4b5fd;--neon-rgb:167,139,250}
 
 /* ============================ COSMOS BACKDROP ============================ */
 /* deep-space base: a dark violet/blue wash so the black never reads as flat */
@@ -109,8 +116,10 @@ header,main,footer{position:relative;z-index:1}
 header{padding:24px 0 22px;border-bottom:1px solid var(--line-strong);backdrop-filter:blur(8px);background:rgba(5,6,10,.55);position:sticky;top:0;z-index:5}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:var(--ink-dim);cursor:pointer;background:none;border:0;font-family:inherit;padding:0;text-decoration:none}
+.brand:focus-visible,.card:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon),0 0 26px var(--neon);animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+
 
 .langtoggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.35)}
 .langtoggle button{
@@ -125,6 +134,27 @@ header{padding:24px 0 22px;border-bottom:1px solid var(--line-strong);backdrop-f
 /* ============================ MAIN FRAME ============================ */
 main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 
+/* breadcrumb row: on the start page only the area name, with an open project "‹ Back / Area / Project" */
+.crumb{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);flex-wrap:wrap}
+.crumb .back,.crumb .sep.s1{display:none}
+.crumb.open .back{display:inline-flex}
+.crumb.open .sep.s1{display:inline}
+.crumb .sep.s2,.crumb .here{display:none}
+.crumb.open .sep.s2{display:inline}
+.crumb.open .here{display:inline}
+.crumb .area{color:var(--neon);font-weight:700;text-decoration:none}
+.crumb.open .area{color:var(--ink-dim)}
+.crumb.open .area:hover{color:var(--neon)}
+.back{
+  appearance:none;font-family:inherit;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;
+  color:var(--ink-dim);border:1px solid var(--line-strong);border-radius:999px;padding:8px 15px;background:rgba(0,0,0,.3);
+  transition:color .25s,border-color .25s,background .25s;
+}
+.back:hover{color:var(--neon);border-color:rgba(var(--neon-rgb),.45);background:var(--neon-soft)}
+.crumb .sep{color:var(--ink-faint)}
+.crumb .here{color:var(--neon);font-weight:700}
+
 /* index view (lede + cards) keeps its original width even though --maxw
    was widened for the project viewer/iframe */
 .indexview{max-width:1040px;margin:0 auto}
@@ -134,7 +164,7 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 .lede .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--neon);margin:0 0 16px;text-align:center}
 .lede h1{
   font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:-.01em;line-height:1.05;
-  font-size:clamp(1.7rem,1rem + 3.1vw,3.25rem);margin:0 0 14px;color:#eef2f4;text-shadow:0 0 40px rgba(255,158,61,.10);
+  font-size:clamp(1.7rem,1rem + 3.1vw,3.25rem);margin:0 0 14px;color:#eef2f4;text-shadow:0 0 40px rgba(var(--neon-rgb),.10);
   white-space:nowrap;text-align:center;
 }
 @media (max-width:380px){.lede h1{white-space:normal}}
@@ -145,7 +175,7 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .card{
   text-decoration:none;text-align:left;font-family:inherit;cursor:pointer;color:inherit;
-  --ac:var(--neon);--ac2:var(--neon-2);--ac-soft:var(--neon-soft);--ac-line:rgba(255,158,61,.4);--ac-glow:rgba(255,158,61,.55);
+  --ac:var(--neon);--ac2:var(--neon-2);--ac-soft:var(--neon-soft);--ac-line:rgba(var(--neon-rgb),.4);--ac-glow:rgba(var(--neon-rgb),.55);
   border:1px solid var(--ac-line);border-radius:16px;overflow:hidden;
   background:var(--panel);backdrop-filter:blur(7px);padding:0;
   display:flex;flex-direction:column;
@@ -156,21 +186,33 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 .card .cardtags span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac);border:1px solid var(--ac-line);background:var(--ac-soft);border-radius:6px;padding:4px 9px}
 .card .cardtags span:first-child{color:#04130c;background:var(--ac);border-color:var(--ac)}
 .card .thumb{position:relative;aspect-ratio:16/9;background:#020306;overflow:hidden;margin:12px 16px 0;border:1px solid var(--line);border-radius:9px}
-.card .thumb svg{width:100%;height:100%;display:block}
-.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.card .thumb img,.card .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
 .card .body{padding:18px 20px 20px}
 .card .body h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--ac);margin:0 0 7px}
 .card .body p{margin:0;color:var(--ink-dim);font-size:14px;line-height:1.6}
 .card .cta{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ac)}
 .card .cta svg{width:13px;height:13px;fill:currentColor;transition:transform .3s}
 .card:hover .cta svg{transform:translateX(4px)}
-.card:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 
-/* muted "soon" card: no link, no hover lift */
 .cards.single{grid-template-columns:minmax(300px,420px);justify-content:center}
 .card.soon{cursor:default;opacity:.62;filter:saturate(.6)}
 .card.soon:hover{transform:none;border-color:var(--ac-line);box-shadow:none}
 .card.soon .cta{color:var(--ink-faint);letter-spacing:.14em}
+.empty{color:var(--ink-faint);font-size:14px;padding:40px 0}
+
+/* page viewer (iframe) */
+.viewer{display:none;flex:1 0 auto;flex-direction:column}
+.viewer.show{display:flex}
+.viewer .framebox{
+  /* --frame-accent is pinned by JS to the open project's accent colour */
+  --frame-accent:var(--neon);
+  /* fine accent edge (mid strength) with a soft surrounding glow */
+  border:1px solid color-mix(in srgb,var(--frame-accent) 75%,transparent);border-radius:16px;overflow:hidden;
+  background:#020306;
+  box-shadow:0 0 50px -22px var(--frame-accent),0 24px 80px -46px var(--frame-accent);
+  transition:border-color .5s ease,box-shadow .5s ease;
+}
+.viewer iframe{width:100%;height:72vh;border:0;display:block;background:var(--bg)}
 
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -190,3 +232,4 @@ footer a:hover{color:var(--neon)}
   .topbar{gap:14px}
   main{padding:28px 0 48px}
 }
+
