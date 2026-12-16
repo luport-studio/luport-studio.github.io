@@ -141,6 +141,24 @@ function attachFit(frame){
   try{frame.contentWindow.postMessage({type:'luport:measure'},frameTarget(state.frameUrl));}catch(e){}
 }
 
+/* an embedded page shows no legal links of its own: the host footer carries Impressum and
+   Datenschutz once for the whole view. Same-origin pages get a class and style directly,
+   cross-origin pages get a message and hide their own links. */
+function markEmbedded(frame){
+  try{
+    var doc=frame.contentDocument||frame.contentWindow.document;
+    if(doc&&doc.documentElement){
+      doc.documentElement.classList.add('luport-embedded');
+      if(!doc.getElementById('luport-embedded-style')){
+        var st=doc.createElement('style');st.id='luport-embedded-style';
+        st.textContent='.luport-embedded .legal-links,.luport-embedded .footer-legal{display:none!important}';
+        (doc.head||doc.documentElement).appendChild(st);
+      }
+    }
+  }catch(e){}
+  try{frame.contentWindow.postMessage({type:'luport:embedded'},frameTarget(state.frameUrl));}catch(e){}
+}
+
 /* embedded pages report their height here - works cross-origin too (file://, luport.de) */
 window.addEventListener('message',function(e){
   var frame=$('frame');
@@ -171,7 +189,7 @@ function showProject(p){
   state.openId=p.id;
   var frame=$('frame');
   frame.style.height='72vh'; // reset while the new page loads
-  frame.onload=function(){sendLangToFrame();attachFit(frame);};
+  frame.onload=function(){markEmbedded(frame);sendLangToFrame();attachFit(frame);};
   loadFrame(fileFor(p));
   frame.title=p.name;
   var fb=document.querySelector('.framebox');
