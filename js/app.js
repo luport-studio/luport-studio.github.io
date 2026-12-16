@@ -151,7 +151,9 @@ function markEmbedded(frame){
       doc.documentElement.classList.add('luport-embedded');
       if(!doc.getElementById('luport-embedded-style')){
         var st=doc.createElement('style');st.id='luport-embedded-style';
-        st.textContent='.luport-embedded .legal-links,.luport-embedded .footer-legal{display:none!important}';
+        st.textContent='.luport-embedded .legal-links,.luport-embedded .footer-legal{display:none!important}'+
+          /* a site-kit footer left with nothing but its top border goes too */
+          '.luport-embedded .site-footer:not(:has(.footer-social)){display:none!important}';
         (doc.head||doc.documentElement).appendChild(st);
       }
     }
