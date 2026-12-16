@@ -215,22 +215,6 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
   transition:border-color .5s ease,box-shadow .5s ease;
 }
 .viewer iframe{width:100%;height:72vh;border:0;display:block;background:var(--bg)}
-.viewer iframe[hidden]{display:none}
-
-/* detail card of an external project (customer reference) */
-.detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding:clamp(16px,3vw,32px);background:var(--panel)}
-.detail[hidden]{display:none}
-.detail .dthumb{position:relative;aspect-ratio:16/9;border:1px solid var(--ac-line);border-radius:12px;overflow:hidden;background:#020306;box-shadow:0 0 40px -18px var(--ac-glow)}
-.detail .dthumb img,.detail .dthumb svg{width:100%;height:100%;object-fit:cover;display:block}
-.detail .cardtags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.detail .cardtags span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac);border:1px solid var(--ac-line);background:var(--ac-soft);border-radius:6px;padding:4px 9px;line-height:13px}
-.detail .cardtags span:first-child{color:#04130c;background:var(--ac);border-color:var(--ac)}
-.detail h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(20px,1rem + 1.2vw,28px);line-height:1.2;color:var(--ac);margin:0 0 12px}
-.detail p{margin:0 0 22px;color:var(--ink-dim);font-size:15px;line-height:1.65;max-width:60ch}
-.detail .dcta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:14px;text-decoration:none;color:#04130c;background:var(--ac);box-shadow:0 0 30px -6px var(--ac-glow);transition:box-shadow .3s,transform .3s}
-.detail .dcta:hover{box-shadow:0 0 42px 0 var(--ac-glow);transform:translateY(-2px)}
-.detail .dcta:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
-@media (max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
 
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
