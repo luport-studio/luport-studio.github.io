@@ -6,3 +6,7 @@ Thumbs.db
 .vscode/
 .env
 .env.*
+
+# Agent-Anweisungen nur lokal, nie in öffentliche Repos
+AGENTS.md
+CLAUDE.md
