@@ -47,8 +47,7 @@ function renderCards(){
     var a=document.createElement(soon?'div':'a');
     a.className='card reveal'+(soon?' soon':'');
     var ext=isExternal(p);
-    if(ext){a.href=p.href;a.target='_blank';a.rel='noopener';}
-    else if(!soon){a.href='#'+encodeURIComponent(p.id);a.setAttribute('data-id',p.id);}
+    if(!soon){a.href='#'+encodeURIComponent(p.id);a.setAttribute('data-id',p.id);} // external entries open their detail card first
     var ac=p.accent||'#29adff', ac2=p.accent2||'#83e8ff';
     a.style.setProperty('--ac',ac);
     a.style.setProperty('--ac2',ac2);
@@ -60,7 +59,8 @@ function renderCards(){
       return '<span data-lang="de">'+esc(t.de)+'</span><span data-lang="en">'+esc(t.en)+'</span>';
     }).join('');
     var cta=soon?'<span data-lang="de">Bald</span><span data-lang="en">Soon</span>'
-                :ext?'<span data-lang="de">Zur Website</span><span data-lang="en">Visit site</span> <span aria-hidden="true">↗</span>'
+                :ext?'<span data-lang="de">Details</span><span data-lang="en">Details</span>'+
+                 '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg>'
                 :'<span data-lang="de">Öffnen</span><span data-lang="en">Open</span>'+
                  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg>';
     a.innerHTML=
@@ -106,7 +106,8 @@ function heightFromMessage(e,win){
   var h=parseInt(d.h!=null?d.h:d.height,10);
   return h>0?h:0;
 }
-/* project entry that links to a foreign site (customer reference): plain link, never in the viewer */
+/* project entry that links to a foreign site (customer reference): opens a detail card in the viewer
+   (never the foreign site in the frame); the detail card links out in a new tab */
 function isExternal(p){return !!(p&&p.external===true&&typeof p.href==='string'&&/^https:\/\//.test(p.href));}
 /* <<< frame-origin helpers */
 
@@ -170,7 +171,7 @@ window.addEventListener('message',function(e){
 });
 
 function findProject(id){
-  for(var i=0;i<PROJECTS.length;i++){if(PROJECTS[i].id===id&&!PROJECTS[i].soon&&!isExternal(PROJECTS[i]))return PROJECTS[i];}
+  for(var i=0;i<PROJECTS.length;i++){if(PROJECTS[i].id===id&&!PROJECTS[i].soon)return PROJECTS[i];}
   return null;
 }
 /* "file" is a path, or {de:path,en:path} when the project has one page per language */
@@ -186,13 +187,45 @@ function loadFrame(url){
   try{frame.contentWindow.location.replace(url);}catch(e){frame.src=url;}
 }
 
+/* detail card of an external project: picture, tags, text and the link to its website */
+function renderDetail(p){
+  var tags=(p.tags||[]).map(function(t){
+    if(typeof t==='string')return '<span>'+esc(t)+'</span>';
+    return '<span data-lang="de">'+esc(t.de)+'</span><span data-lang="en">'+esc(t.en)+'</span>';
+  }).join('');
+  var ac=p.accent||'#29adff', ac2=p.accent2||'#83e8ff', d=$('detail');
+  d.style.setProperty('--ac',ac);d.style.setProperty('--ac2',ac2);
+  d.style.setProperty('--ac-soft',hexA(ac,.12));d.style.setProperty('--ac-line',hexA(ac,.4));d.style.setProperty('--ac-glow',hexA(ac,.55));
+  d.innerHTML=
+    '<div class="dthumb">'+thumbMarkup(p)+'</div>'+
+    '<div class="dbody">'+
+      '<div class="cardtags">'+tags+'</div>'+
+      '<h2>'+esc(p.name)+'</h2>'+
+      '<p data-lang="de">'+esc(p.desc.de)+'</p>'+
+      '<p data-lang="en">'+esc(p.desc.en)+'</p>'+
+      '<a class="dcta" href="'+esc(p.href)+'" target="_blank" rel="noopener">'+
+        '<span data-lang="de">Zur Website</span><span data-lang="en">Visit site</span> <span aria-hidden="true">↗</span></a>'+
+    '</div>';
+  var img=d.querySelector('img');
+  if(img){img.alt=img.getAttribute('data-alt-'+state.lang)||img.alt;img.loading='eager';}
+}
+
 /* show a project in the big card (no history change) */
 function showProject(p){
   state.openId=p.id;
   var frame=$('frame');
+  var ext=isExternal(p), det=$('detail');
+  if(det){det.hidden=!ext;if(ext)renderDetail(p);else det.innerHTML='';}
+  frame.hidden=ext;
+  if(ext){
+    frame.onload=null;
+    if(fitObserver){fitObserver.disconnect();fitObserver=null;}
+    loadFrame('about:blank');
+  }else{
   frame.style.height='72vh'; // reset while the new page loads
   frame.onload=function(){markEmbedded(frame);sendLangToFrame();attachFit(frame);};
   loadFrame(fileFor(p));
+  }
   frame.title=p.name;
   var fb=document.querySelector('.framebox');
   if(fb)fb.style.setProperty('--frame-accent',p.accent||'var(--neon)');
@@ -209,7 +242,9 @@ function showHome(){
   var frame=$('frame');
   frame.onload=null;
   frame.style.height='72vh';
+  frame.hidden=false;
   loadFrame('about:blank');
+  var det=$('detail');if(det){det.hidden=true;det.innerHTML='';}
   $('crumb').classList.remove('open');
   $('indexview').style.display='';
   var fb=document.querySelector('.framebox');
@@ -251,6 +286,7 @@ function setLang(l){
   [].forEach.call(document.querySelectorAll('img[data-alt-de]'),function(i){i.alt=i.getAttribute('data-alt-'+l);});
   if(HAS_PROJECTS&&state.openId){
     var p=findProject(state.openId);
+    if(p&&isExternal(p))return; // detail card: texts switch via data-lang, alt set below
     var f=p&&fileFor(p);
     // one page per language: load the matching one; otherwise tell the page
     if(changed&&p&&typeof p.file!=='string'&&state.frameUrl!==f){loadFrame(f);}
