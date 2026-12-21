@@ -3,8 +3,8 @@ var PROJECTS=[
   {
     id:"archiv-der-letzten-geraeusche",
     name:"Archiv der letzten Geräusche",
-    accent:"#ff9e3d",
-    accent2:"#ffd24d",
+    accent:"#f8c070",
+    accent2:"#ece6d6",
     tags:["Krimi","Mystery","Trailer"],
     file:"/archiv-der-letzten-geraeusche/",
     thumb:"media/archiv-der-letzten-geraeusche.jpg",
@@ -20,14 +20,14 @@ var PROJECTS=[
   {
     id:"max-margin",
     name:"Max Margin",
-    accent:"#38e0a0",
-    accent2:"#ffc24a",
+    accent:"#ffc63a",
+    accent2:"#f0ede3",
     tags:["Geschäftsmodelle","Preise","YouTube"],
     file:"/max-margin/",
     thumb:"media/max-margin.jpg",
     alt:{
-      de:"Kopfbereich der Max-Margin-Seite mit dem Slogan „Behind every price tag is a business model.“",
-      en:"Header of the Max Margin page with the slogan “Behind every price tag is a business model.”"
+      de:"Kopfbereich der Max-Margin-Seite mit Slogan „Behind every price tag is a business model.“ und Kanalbanner",
+      en:"Header of the Max Margin page with the slogan “Behind every price tag is a business model.” and the channel banner"
     },
     desc:{
       de:"YouTube-Kanal: Max Margin erklärt Geschäftsmodelle: Preise, Gebühren und Abos. Max Margin ist eine erfundene, KI-animierte Figur.",

@@ -47,3 +47,12 @@ test('alle Kartenbilder haben dieselben Pixelmaße wie das Archiv-Bild', () => {
   const ref = jpegSize(join(ROOT, 'media/archiv-der-letzten-geraeusche.jpg'));
   for (const p of PROJECTS) assert.deepEqual(jpegSize(join(ROOT, p.thumb)), ref, `${p.thumb}`);
 });
+
+test('Kartenfarben = Akzentfarben der Detailseiten (aus dem Branding der Kanäle)', () => {
+  const want = { 'archiv-der-letzten-geraeusche': ['#f8c070', '#ece6d6'], 'max-margin': ['#ffc63a', '#f0ede3'] };
+  for (const [id, [a, b]] of Object.entries(want)) {
+    const p = PROJECTS.find((x) => x.id === id);
+    assert.equal(p.accent, a, `${id}: accent`);
+    assert.equal(p.accent2, b, `${id}: accent2`);
+  }
+});
