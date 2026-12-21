@@ -194,6 +194,7 @@ function showProject(p){
   $('indexview').style.display='none';
   $('viewer').classList.add('show');
   $('crumb').classList.add('open');
+  $('crumb-area').removeAttribute('aria-current');
   $('crumb-here').textContent=p.name;
   document.title=p.name+' · '+BASE_TITLE;
 }
@@ -206,6 +207,7 @@ function showHome(){
   frame.style.height='72vh';
   loadFrame('about:blank');
   $('crumb').classList.remove('open');
+  $('crumb-area').setAttribute('aria-current','page');
   $('indexview').style.display='';
   var fb=document.querySelector('.framebox');
   if(fb)fb.style.setProperty('--frame-accent','var(--neon)');

@@ -33,15 +33,17 @@
 <main>
   <div class="wrap">
 
-    <!-- breadcrumb: start page = area name only; open project = Back / area / project -->
+    <!-- breadcrumb (Grundgerüst): start page = Back · Luport / Area; open project = Back · Luport / Area / Project -->
     <nav class="crumb" id="crumb" aria-label="Breadcrumb">
       <button class="back" id="back" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true" style="width:13px;height:13px;fill:currentColor"><path d="M10 13 5 8l5-5v10Z"/></svg>
         <span data-lang="de">Zurück</span><span data-lang="en">Back</span>
       </button>
-      <a class="area" id="crumb-area" href="/">Luport Studio</a>
-      <span class="sep s2">/</span>
-      <span class="here" id="crumb-here"></span>
+      <ol class="trail">
+        <li><a class="root" href="https://luport.de/">Luport</a></li>
+        <li><a class="area" id="crumb-area" href="/" aria-current="page">Studio</a></li>
+        <li class="here-item"><span class="here" id="crumb-here" aria-current="page"></span></li>
+      </ol>
     </nav>
 
     <!-- INDEX VIEW (cards) -->

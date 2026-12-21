@@ -134,14 +134,16 @@ header{padding:24px 0 22px;border-bottom:1px solid var(--line-strong);backdrop-f
 /* ============================ MAIN FRAME ============================ */
 main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
 
-/* breadcrumb row: on the start page only the area name, with an open project "‹ Back / Area / Project" */
-.crumb{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);flex-wrap:wrap}
-.crumb .sep.s1{display:none}
+/* breadcrumb row (Grundgerüst): "‹ Back · Luport / Area", with an open project "‹ Back · Luport / Area / Project" */
+.crumb{display:flex;align-items:center;gap:10px 14px;margin-bottom:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);flex-wrap:wrap}
 .crumb .back{display:inline-flex}
-.crumb.open .sep.s1{display:inline}
-.crumb .sep.s2,.crumb .here{display:none}
-.crumb.open .sep.s2{display:inline}
-.crumb.open .here{display:inline}
+.crumb .trail{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:0;padding:0}
+.crumb .trail li{display:inline-flex;align-items:center;gap:10px}
+.crumb .trail li+li::before{content:"/";color:var(--ink-faint)}
+.crumb .trail .here-item{display:none}
+.crumb.open .trail .here-item{display:inline-flex}
+.crumb .root{color:var(--ink-dim);font-weight:700;text-decoration:none}
+.crumb .root:hover{color:var(--neon)}
 .crumb .area{color:var(--neon);font-weight:700;text-decoration:none}
 .crumb.open .area{color:var(--ink-dim)}
 .crumb.open .area:hover{color:var(--neon)}
@@ -152,7 +154,6 @@ main{flex:1 0 auto;padding:38px 0 60px;display:flex;flex-direction:column}
   transition:color .25s,border-color .25s,background .25s;
 }
 .back:hover{color:var(--neon);border-color:rgba(var(--neon-rgb),.45);background:var(--neon-soft)}
-.crumb .sep{color:var(--ink-faint)}
 .crumb .here{color:var(--neon);font-weight:700}
 
 /* index view (lede + cards) keeps its original width even though --maxw
