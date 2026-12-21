@@ -1,0 +1,8 @@
+{
+  "name": "luport-studio",
+  "private": true,
+  "description": "Startseite von Luport Studio (studio.luport.de) mit Datenschutzerklärung",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

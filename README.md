@@ -5,7 +5,7 @@ Landing page of Luport Studio (opens projects in a viewer), static, no external 
 
 Adresse / URL: https://studio.luport.de/
 
-Impressum und Datenschutz: https://luport.de/impressum.html, https://luport.de/datenschutz.html
+Impressum: https://luport.de/impressum.html · Datenschutz: https://studio.luport.de/privacy/
 
 © Luport. Alle Rechte vorbehalten. Der Code und die Inhalte dieses Repos sind öffentlich einsehbar, aber nicht frei lizenziert.
 © Luport. All rights reserved. The code and content of this repo are publicly viewable but not freely licensed.
