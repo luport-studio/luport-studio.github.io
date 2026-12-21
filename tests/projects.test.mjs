@@ -49,7 +49,7 @@ test('alle Kartenbilder haben dieselben Pixelmaße wie das Archiv-Bild', () => {
 });
 
 test('Kartenfarben = Akzentfarben der Detailseiten (aus dem Branding der Kanäle)', () => {
-  const want = { 'archiv-der-letzten-geraeusche': ['#f8c070', '#ece6d6'], 'max-margin': ['#ffc63a', '#f0ede3'] };
+  const want = { 'archiv-der-letzten-geraeusche': ['#ea3d42', '#f7b5b7'], 'max-margin': ['#ffc63a', '#f0ede3'] };
   for (const [id, [a, b]] of Object.entries(want)) {
     const p = PROJECTS.find((x) => x.id === id);
     assert.equal(p.accent, a, `${id}: accent`);

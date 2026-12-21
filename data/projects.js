@@ -3,8 +3,8 @@ var PROJECTS=[
   {
     id:"archiv-der-letzten-geraeusche",
     name:"Archiv der letzten Geräusche",
-    accent:"#f8c070",
-    accent2:"#ece6d6",
+    accent:"#ea3d42",
+    accent2:"#f7b5b7",
     tags:["Krimi","Mystery","Trailer"],
     file:"/archiv-der-letzten-geraeusche/",
     thumb:"media/archiv-der-letzten-geraeusche.jpg",
