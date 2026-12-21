@@ -13,7 +13,8 @@
   --neon-soft:rgba(125,184,255,.12);
 }
 main{padding:44px 0 60px}
-.legal{max-width:720px;margin:0 auto}
+.legal{max-width:800px;margin:0 auto;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--neon) 75%,transparent);border-radius:16px;background:#020306;padding:34px 40px 30px;overflow-wrap:anywhere;box-shadow:0 0 50px -22px var(--neon),0 24px 80px -46px var(--neon)}
+@media (max-width:600px){.legal{padding:24px 18px 20px}}
 .legal h1{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(1.6rem,1rem + 2.4vw,2.4rem);margin:0 0 30px;color:#eef2f4}
 .legal h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--neon);margin:30px 0 8px}
 .legal p{margin:0 0 10px;color:var(--ink)}
